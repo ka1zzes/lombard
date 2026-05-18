@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление | Золотой Резерв</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="authModal" class="auth-modal">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header"><div class="auth-logo">⚜️</div><h1>Золотой Резерв</h1><p>Панель управления</p></div>
+                <div class="auth-form"><input type="text" id="loginUsername" placeholder="Логин"><input type="password" id="loginPassword" placeholder="Пароль"><button class="btn-gold" onclick="authenticate()">Войти</button></div>
+                <div class="auth-footer"><div class="role-hint">Только администратор: admin / admin123</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainContent" style="display: none;">
+        <div class="top-bar"><div class="container"><div class="top-bar-content"><div class="working-hours">⚜️ Панель управления ломбардом</div><div class="hotline">Золотой Резерв</div></div></div></div>
+        <header class="header"><div class="container"><div class="header-content"><div class="logo"><span class="logo-icon">⚜️</span><div><h1>ЗОЛОТОЙ РЕЗЕРВ</h1><p>Управление</p></div></div><nav class="nav"><a href="index.html">Главная</a><a href="about.html">О нас</a><a href="admin.html" class="active">Управление</a></nav><div class="user-panel"><span id="currentUser" class="user-name"></span><button class="logout-link" onclick="logout()">Выйти</button></div></div></div></header>
+
+        <section class="dashboard">
+            <div class="container">
+                <div class="dashboard-header"><h1>📊 Дашборд управления</h1><button class="btn-gold" onclick="exportFullReport()">📎 Экспорт отчета</button></div>
+                <div class="stats-cards" id="adminStats"></div>
+                <div class="alert-card"><h3>⚠️ Внимание: истекающие залоги</h3><div id="expiringList" class="expiring-list"></div></div>
+                <div class="log-card"><h3>📜 Журнал операций</h3><div id="operationsLog" class="log-list"></div></div>
+            </div>
+        </section>
+
+        <footer class="footer"><div class="container"><div class="footer-content"><div class="footer-col"><div class="footer-logo">⚜️ ЗОЛОТОЙ РЕЗЕРВ</div></div></div><div class="footer-bottom">© 2026 — Панель управления</div></div></footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

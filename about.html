@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас | Золотой Резерв</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Модальное окно авторизации -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-logo">⚜️</div>
+                    <h1>Золотой Резерв</h1>
+                    <p>Премиальный ломбард с 1998 года</p>
+                </div>
+                <div class="auth-form">
+                    <input type="text" id="loginUsername" placeholder="Логин">
+                    <input type="password" id="loginPassword" placeholder="Пароль">
+                    <button class="btn-gold" onclick="authenticate()">Войти</button>
+                </div>
+                <div class="auth-footer">
+                    <div class="role-hint">👑 admin / admin123</div>
+                    <div class="role-hint">💰 cashier / cashier2024</div>
+                    <div class="role-hint">🔍 expert / expert2024</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div id="mainContent" style="display: none;">
+        <div class="top-bar">
+            <div class="container">
+                <div class="top-bar-content">
+                    <div class="working-hours">⏰ Ежедневно 09:00 - 21:00</div>
+                    <div class="hotline">📞 +7 (495) 777-88-99</div>
+                </div>
+            </div>
+        </div>
+
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <span class="logo-icon">⚜️</span>
+                        <div>
+                            <h1>ЗОЛОТОЙ РЕЗЕРВ</h1>
+                            <p>Премиальный ломбард</p>
+                        </div>
+                    </div>
+                    <nav class="nav">
+                        <a href="index.html">Главная</a>
+                        <a href="about.html" class="active">О нас</a>
+                        <a href="admin.html">Управление</a>
+                    </nav>
+                    <div class="user-panel">
+                        <span id="currentUser" class="user-name">Гость</span>
+                        <button class="logout-link" onclick="logout()">Выйти</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero-секция страницы О НАС -->
+        <section class="about-hero">
+            <div class="container">
+                <div class="about-hero-content">
+                    <h1>О компании</h1>
+                    <p>25 лет доверия — ваш надёжный партнёр</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок О НАС -->
+        <section class="about-main">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-text-full">
+                        <h2>⚜️ Кто мы</h2>
+                        <p>«Золотой Резерв» — один из старейших ломбардов Москвы, основанный в 1998 году. За 25 лет работы мы выдали более <strong>500 000 займов</strong> и заслужили репутацию надёжного и честного партнёра.</p>
+                        
+                        <h2>📜 Наши принципы</h2>
+                        <ul class="principle-list">
+                            <li>Прозрачные условия без скрытых комиссий</li>
+                            <li>Индивидуальный подход к каждому клиенту</li>
+                            <li>Строгое соблюдение Федерального закона № 358-ФЗ «О ломбардах»</li>
+                            <li>Честная оценка и адекватные проценты</li>
+                        </ul>
+
+                        <h2>✅ Преимущества работы с нами</h2>
+                        <div class="about-features-grid">
+                            <div class="about-feature-item">
+                                <div class="feature-icon">📄</div>
+                                <div>Лицензия Банка России № 12345</div>
+                            </div>
+                            <div class="about-feature-item">
+                                <div class="feature-icon">🆓</div>
+                                <div>Бесплатная оценка</div>
+                            </div>
+                            <div class="about-feature-item">
+                                <div class="feature-icon">🛡️</div>
+                                <div>Страхование залогов</div>
+                            </div>
+                            <div class="about-feature-item">
+                                <div class="feature-icon">🤝</div>
+                                <div>Конфиденциальность</div>
+                            </div>
+                            <div class="about-feature-item">
+                                <div class="feature-icon">⚡</div>
+                                <div>Оформление за 15 минут</div>
+                            </div>
+                            <div class="about-feature-item">
+                                <div class="feature-icon">💎</div>
+                                <div>Лучшие цены на рынке</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-stats-side">
+                        <div class="stat-big-card">
+                            <div class="stat-big-number">25</div>
+                            <div class="stat-big-label">лет на рынке</div>
+                        </div>
+                        <div class="stat-big-card">
+                            <div class="stat-big-number">500k+</div>
+                            <div class="stat-big-label">выданных займов</div>
+                        </div>
+                        <div class="stat-big-card">
+                            <div class="stat-big-number">98%</div>
+                            <div class="stat-big-label">довольных клиентов</div>
+                        </div>
+                        <div class="stat-big-card">
+                            <div class="stat-big-number">24/7</div>
+                            <div class="stat-big-label">горячая линия</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Блок контактов -->
+        <section class="contacts-section">
+            <div class="container">
+                <div class="section-title">
+                    <span class="title-icon">📞</span>
+                    <h2>Наши контакты</h2>
+                    <p>Как нас найти и связаться с нами</p>
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">📍</div>
+                        <h3>Адрес</h3>
+                        <p>г. Москва, ул. Арбат, 15</p>
+                        <p>м. Арбатская, 3 минуты пешком</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">📞</div>
+                        <h3>Телефон</h3>
+                        <p>+7 (495) 777-88-99</p>
+                        <p>WhatsApp: +7 (925) 123-45-67</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email</h3>
+                        <p>gold@reserve.ru</p>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">⏰</div>
+                        <h3>Режим работы</h3>
+                        <p>Пн-Пт: 09:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 19:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Карта (имитация) -->
+        <section class="map-section">
+            <div class="container">
+                <div class="map-placeholder">
+                    <div class="map-content">
+                        <div class="map-icon">🗺️</div>
+                        <p>г. Москва, ул. Арбат, 15</p>
+                        <p class="map-hint">Схема проезда: от метро Арбатская 3 минуты пешком</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-col">
+                        <div class="footer-logo">⚜️ ЗОЛОТОЙ РЕЗЕРВ</div>
+                        <p>Премиальный ломбард. Работаем с 1998 года.</p>
+                        <p>Лицензия Банка России № 12345</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>📞 Контакты</h4>
+                        <p>+7 (495) 777-88-99</p>
+                        <p>gold@reserve.ru</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>⏰ Режим работы</h4>
+                        <p>Пн-Пт: 09:00 - 21:00</p>
+                        <p>Сб-Вс: 10:00 - 19:00</p>
+                    </div>
+                    <div class="footer-col">
+                        <h4>📋 Информация</h4>
+                        <button class="text-link" onclick="showLawInfo()">Закон 358-ФЗ</button>
+                        <button class="text-link" onclick="showRates()">Ставки</button>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 Золотой Резерв — все права защищены</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

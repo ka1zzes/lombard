@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Империал Ломбард | Премиальный ломбард в Нижнем Новгороде</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="authModal" class="auth-modal">
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-logo">💎</div>
+            <h1>Империал Ломбард</h1>
+            <p>Премиальный ломбард в Нижнем Новгороде</p>
+            <div class="auth-form">
+                <input type="text" id="loginUsername" placeholder="Логин">
+                <input type="password" id="loginPassword" placeholder="Пароль">
+                <button class="btn-emerald" onclick="authenticate()">Войти</button>
+            </div>
+            <div class="auth-footer">
+                <div class="role-hint">👑 admin / admin123 &nbsp;|&nbsp; 💰 cashier / cashier2024</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="mainContent" style="display: none;">
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="working-hours">⏰ Ежедневно 09:00 - 21:00</div>
+                <div class="hotline">📞 +7 (831) 277-88-99</div>
+            </div>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">💎</span>
+                    <div>
+                        <h1>ИМПЕРИАЛ ЛОМБАРД</h1>
+                        <p>Нижний Новгород</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <a href="#" onclick="showPage('main'); return false;">Главная</a>
+                    <a href="#" onclick="showPage('about'); return false;">О нас</a>
+                    <a href="#" onclick="showPage('goods'); return false;">Товары</a>
+                    <a href="#" onclick="showPage('admin'); return false;">Управление</a>
+                </nav>
+                <div class="user-panel">
+                    <span id="currentUser" class="user-name">Гость</span>
+                    <button class="logout-link" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== ГЛАВНАЯ СТРАНИЦА ========== -->
+    <div id="page-main">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <div class="hero-badge">💎 Лицензия Банка России</div>
+                        <h1>Деньги под залог<br><span class="emerald-text">честно и прозрачно</span></h1>
+                        <p>0.5% в день • Оценка за 15 минут • Без скрытых комиссий</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-circle">
+                            <div class="stat-value" id="heroActiveLoans">0</div>
+                            <div class="stat-label">Активных залогов</div>
+                        </div>
+                        <div class="stat-circle">
+                            <div class="stat-value" id="heroTotalAmount">0</div>
+                            <div class="stat-label">Выдано за 30 дней</div>
+                        </div>
+                        <div class="stat-circle">
+                            <div class="stat-value" id="heroForSale">0</div>
+                            <div class="stat-label">В продаже</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Форма выдачи займа -->
+        <div class="container">
+            <div class="section-title">
+                <span class="title-icon">💰</span>
+                <h2>Оформление займа</h2>
+                <p>Быстро, конфиденциально, выгодно</p>
+            </div>
+            <div class="loan-card" id="adminOnlyAdd">
+                <div class="form-row">
+                    <input type="text" id="clientName" placeholder="ФИО клиента *">
+                    <input type="text" id="clientPassport" placeholder="Паспорт">
+                </div>
+                <div class="form-row">
+                    <input type="text" id="productName" placeholder="Название товара *">
+                    <select id="productCategory">
+                        <option value="gold">💎 Золотые изделия</option>
+                        <option value="electronics">📱 Электроника</option>
+                        <option value="tools">🔧 Инструмент</option>
+                        <option value="watches">⌚ Часы</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="number" id="estimatedPrice" placeholder="Оценочная стоимость (₽)">
+                    <input type="number" id="loanAmount" placeholder="Сумма займа (₽)">
+                    <input type="number" id="loanTerm" placeholder="Срок (дней)" value="30">
+                </div>
+                <button class="btn-emerald btn-block" onclick="addLoan()">💰 Выдать займ</button>
+            </div>
+        </div>
+
+        <!-- Таблица залогов -->
+        <div class="container">
+            <div class="section-title">
+                <span class="title-icon">📋</span>
+                <h2>Активные залоги</h2>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchLoan" class="search-input" placeholder="🔍 Поиск по клиенту...">
+            </div>
+            <div class="table-wrapper">
+                <table class="premium-table">
+                    <thead>
+                        <tr><th>№</th><th>Клиент</th><th>Товар</th><th>Категория</th><th>Сумма</th><th>Статус</th><th>Действия</th></tr>
+                    </thead>
+                    <tbody id="loansBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРАНИЦА О НАС ========== -->
+    <div id="page-about" style="display: none;">
+        <section class="about-hero">
+            <div class="container">
+                <h1>О компании</h1>
+                <p>25 лет доверия — ваш надёжный партнёр в Нижнем Новгороде</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text-full">
+                    <h2>💎 Кто мы</h2>
+                    <p>«Империал Ломбард» — один из старейших ломбардов Нижнего Новгорода, основанный в 1998 году. За 25 лет работы мы выдали более <strong>500 000 займов</strong> и заслужили репутацию надёжного и честного партнёра.</p>
+                    
+                    <h2>📜 Наши принципы</h2>
+                    <ul class="principle-list">
+                        <li>Прозрачные условия без скрытых комиссий</li>
+                        <li>Индивидуальный подход к каждому клиенту</li>
+                        <li>Строгое соблюдение Федерального закона № 358-ФЗ «О ломбардах»</li>
+                        <li>Честная оценка и адекватные проценты</li>
+                    </ul>
+
+                    <h2>✅ Преимущества работы с нами</h2>
+                    <div class="about-features-grid">
+                        <div class="about-feature-item"><div class="feature-icon">📄</div><div>Лицензия Банка России № 12345</div></div>
+                        <div class="about-feature-item"><div class="feature-icon">🆓</div><div>Бесплатная оценка</div></div>
+                        <div class="about-feature-item"><div class="feature-icon">🛡️</div><div>Страхование залогов</div></div>
+                        <div class="about-feature-item"><div class="feature-icon">🤝</div><div>Конфиденциальность</div></div>
+                        <div class="about-feature-item"><div class="feature-icon">⚡</div><div>Оформление за 15 минут</div></div>
+                        <div class="about-feature-item"><div class="feature-icon">💎</div><div>Лучшие цены на рынке</div></div>
+                    </div>
+                </div>
+
+                <div class="about-stats-side">
+                    <div class="stat-big-card"><div class="stat-big-number">25</div><div>лет на рынке</div></div>
+                    <div class="stat-big-card"><div class="stat-big-number">500k+</div><div>выданных займов</div></div>
+                    <div class="stat-big-card"><div class="stat-big-number">98%</div><div>довольных клиентов</div></div>
+                </div>
+            </div>
+
+            <div class="section-title"><span class="title-icon">📞</span><h2>Наши контакты</h2></div>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Адрес</h3>
+                    <p>г. Нижний Новгород, ул. Большая Покровская, 15</p>
+                    <p>м. Горьковская, 3 минуты</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Телефон</h3>
+                    <p>+7 (831) 277-88-99</p>
+                    <p>WhatsApp: +7 (920) 123-45-67</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>info@imperial-lombard-nn.ru</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">⏰</div>
+                    <h3>Режим работы</h3>
+                    <p>Пн-Пт: 09:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 19:00</p>
+                </div>
+            </div>
+
+            <div class="map-placeholder">
+                <div class="map-icon">🗺️</div>
+                <p>г. Нижний Новгород, ул. Большая Покровская, 15</p>
+                <p class="map-hint">Схема проезда: от метро Горьковская 3 минуты пешком</p>
+                <p class="map-hint">Остановка «Большая Покровская»: автобусы 1, 3, 5, троллейбусы 2, 13</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== СТРАНИЦА ТОВАРЫ ========== -->
+    <div id="page-goods" style="display: none;">
+        <div class="container">
+            <div class="section-title">
+                <span class="title-icon">🏷️</span>
+                <h2>Товары в продаже</h2>
+                <p>Выкупленные, но невостребованные ценности по выгодным ценам</p>
+            </div>
+
+            <!-- Форма добавления товара (только для админа/кассира) -->
+            <div class="loan-card" id="goodsAdminAdd" style="margin-bottom: 30px;">
+                <h3 style="color: var(--emerald); margin-bottom: 20px;">➕ Добавить товар в продажу</h3>
+                <div class="form-row">
+                    <input type="text" id="newProductName" placeholder="Название товара *">
+                    <select id="newProductCategory">
+                        <option value="gold">💎 Золотые изделия</option>
+                        <option value="electronics">📱 Электроника</option>
+                        <option value="tools">🔧 Инструмент</option>
+                        <option value="watches">⌚ Часы</option>
+                    </select>
+                    <input type="number" id="newProductPrice" placeholder="Цена (₽) *">
+                </div>
+                <button class="btn-emerald" onclick="addGoodsItem()">➕ Добавить товар</button>
+            </div>
+
+            <!-- Фильтры и поиск -->
+            <div class="goods-filters">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all" onclick="filterGoods('all')">Все</button>
+                    <button class="filter-btn" data-category="gold" onclick="filterGoods('gold')">💎 Золото</button>
+                    <button class="filter-btn" data-category="electronics" onclick="filterGoods('electronics')">📱 Электроника</button>
+                    <button class="filter-btn" data-category="tools" onclick="filterGoods('tools')">🔧 Инструмент</button>
+                    <button class="filter-btn" data-category="watches" onclick="filterGoods('watches')">⌚ Часы</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="goodsSearchInput" class="search-input" placeholder="🔍 Поиск по названию..." onkeyup="filterGoods()">
+                </div>
+            </div>
+
+            <!-- Сетка товаров -->
+            <div class="showcase-grid" id="saleItemsGrid"></div>
+        </div>
+    </div>
+
+    <!-- ========== АДМИН-ПАНЕЛЬ ========== -->
+    <div id="page-admin" style="display: none;">
+        <div class="container">
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchAdminTab('stats')">📊 Статистика</button>
+                <button class="admin-tab" onclick="switchAdminTab('charts')">📈 Графики и аналитика</button>
+                <button class="admin-tab" onclick="switchAdminTab('operations')">📜 Журнал операций</button>
+            </div>
+
+            <div id="adminTabStats" class="admin-tab-content">
+                <div class="dashboard-header">
+                    <h1>📊 Панель управления</h1>
+                    <button class="btn-emerald" onclick="exportFullReport()">📎 Экспорт отчета</button>
+                </div>
+                <div class="stats-cards" id="adminStats"></div>
+                <div class="alert-card">
+                    <h3>⚠️ Истекающие залоги (осталось 3 дня или меньше)</h3>
+                    <div id="expiringList"></div>
+                </div>
+            </div>
+
+            <div id="adminTabCharts" class="admin-tab-content" style="display: none;">
+                <h1 style="margin-bottom: 30px;">📈 Графики и аналитика</h1>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>📊 Займы по категориям</h3>
+                        <canvas id="adminCategoryChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>💰 Суммы займов по категориям</h3>
+                        <canvas id="adminAmountChart"></canvas>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3>📅 Динамика займов (последние 7 дней)</h3>
+                        <canvas id="adminTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>🏷️ Товары в продаже</h3>
+                        <canvas id="adminSaleChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="adminTabOperations" class="admin-tab-content" style="display: none;">
+                <h1 style="margin-bottom: 30px;">📜 Журнал операций</h1>
+                <div class="log-card">
+                    <div id="operationsLog" class="log-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="footer-logo">💎 ИМПЕРИАЛ ЛОМБАРД</div>
+                    <p>Премиальный ломбард в Нижнем Новгороде</p>
+                    <p>С 1998 года с вами</p>
+                </div>
+                <div class="footer-col">
+                    <h4>📞 Контакты</h4>
+                    <p>+7 (831) 277-88-99</p>
+                    <p>+7 (920) 123-45-67 (WhatsApp)</p>
+                    <p>info@imperial-lombard-nn.ru</p>
+                </div>
+                <div class="footer-col">
+                    <h4>📍 Адрес</h4>
+                    <p>г. Нижний Новгород</p>
+                    <p>ул. Большая Покровская, 15</p>
+                    <p>м. Горьковская</p>
+                </div>
+                <div class="footer-col">
+                    <h4>⏰ Режим работы</h4>
+                    <p>Пн-Пт: 09:00 - 21:00</p>
+                    <p>Сб-Вс: 10:00 - 19:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Империал Ломбард — Нижний Новгород. Все права защищены</p>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
